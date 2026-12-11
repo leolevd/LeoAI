@@ -55,6 +55,15 @@ app.add_exception_handler(
 )
 
 
+@app.get("/v1/models")
+@app.get("/api/v1/models")
+def list_models():
+    return {
+        "object": "list",
+        "data": [{"id": "Autorouter", "object": "model", "created": 0, "owned_by": "LeoAI"}],
+    }
+
+
 @app.post("/api/v1/chat/completions", dependencies=[Depends(authenticate_optional_key)])
 @limiter.limit(request_limit)
 def chat_completions(request: Request, payload: dict):
